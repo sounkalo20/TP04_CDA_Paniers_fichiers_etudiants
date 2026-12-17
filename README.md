@@ -1,0 +1,17 @@
+# Paniers Solidaires du Val
+
+Dépôt de travail pour le projet **Paniers Solidaires du Val**.
+
+## TP 04
+
+Rendre la page de commande interactive (`tp04/`).
+
+### Question A1 — Rôle de l'attribut `defer` sur `<script>`
+
+Sur une balise `<script src="js/app.js" defer></script>`, l'attribut `defer` indique au navigateur :
+
+1. **Téléchargement non bloquant** : le fichier JavaScript est téléchargé en parallèle pendant que le navigateur continue d'analyser (parser) le document HTML.
+2. **Exécution différée après le parsing du DOM** : le script n'est exécuté qu'une fois tout le document HTML analysé (avant l'événement `DOMContentLoaded`).
+3. **Ordre conservé** : si plusieurs scripts portent `defer`, ils s'exécutent dans l'ordre où ils apparaissent dans le HTML.
+
+Cela garantit que tous les éléments HTML (`#liste-paniers`, `#message`, `#compteur`, `#form-panier`, `#libelle`, etc.) existent déjà dans le DOM lorsque `app.js` s'exécute, évitant que `document.querySelector(...)` ne retourne `null`.

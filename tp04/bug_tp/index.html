@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paniers Solidaires du Val · Commande de la semaine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Paniers Solidaires du Val</h1>
+    <p>Réservez vos paniers pour la distribution du jeudi, de 17 h à 19 h.</p>
+  </header>
+  <main>
+    <p id="compteur" aria-live="polite">4 paniers restants</p>
+    <p id="message" role="status"></p>
+    <ul id="liste-paniers">
+      <li data-id="1"><span class="nom">Panier S · 6 €</span> <button type="button">Réserver</button></li>
+      <li data-id="2"><span class="nom">Panier M · 8 €</span> <button type="button">Réserver</button></li>
+      <li data-id="3"><span class="nom">Panier L · 10 €</span> <button type="button">Réserver</button></li>
+      <li data-id="4"><span class="nom">Panier de saison · 8 €</span> <button type="button">Réserver</button></li>
+    </ul>
+    <form id="form-panier">
+      <label for="libelle">Ajouter un panier</label>
+      <input id="libelle" name="libelle" type="text" placeholder="Panier de saison · 8 €">
+      <button type="submit">Ajouter</button>
+    </form>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

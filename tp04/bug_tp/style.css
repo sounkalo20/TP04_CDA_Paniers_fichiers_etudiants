@@ -1,0 +1,11 @@
+body { font-family: Arial, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
+h1 { color: #2c1e50; margin-bottom: 0.2rem; }
+ul { list-style: none; padding: 0; }
+li { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0.8rem; margin: 0.4rem 0; border: 1px solid #ccc; border-radius: 6px; }
+li.reserve { background: #e3f4ea; border-color: #2f8f5b; }
+li.reserve .nom::after { content: " · réservé"; color: #2f8f5b; font-weight: bold; }
+button { padding: 0.4rem 0.9rem; cursor: pointer; }
+#message { min-height: 1.4rem; font-weight: bold; color: #2f6f8f; }
+#message.erreur { color: #b00020; }
+#compteur { font-size: 1.1rem; }
+form { margin-top: 1.5rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
