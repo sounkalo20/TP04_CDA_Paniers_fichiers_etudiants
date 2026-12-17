@@ -15,3 +15,11 @@ Sur une balise `<script src="js/app.js" defer></script>`, l'attribut `defer` ind
 3. **Ordre conservé** : si plusieurs scripts portent `defer`, ils s'exécutent dans l'ordre où ils apparaissent dans le HTML.
 
 Cela garantit que tous les éléments HTML (`#liste-paniers`, `#message`, `#compteur`, `#form-panier`, `#libelle`, etc.) existent déjà dans le DOM lorsque `app.js` s'exécute, évitant que `document.querySelector(...)` ne retourne `null`.
+
+### Étape A5 — Diagnostiquer une erreur (`#compteurs`)
+
+Lorsqu'on remplace temporairement `#compteur` par `#compteurs` dans `tp04/js/app.js` puis qu'on clique sur le premier bouton « Réserver » :
+
+- **Famille d'erreur** : `TypeError`
+- **Fichier et ligne** : `tp04/js/app.js`, ligne 20 (`compteur.textContent = ...`, à confirmer selon ton navigateur dans la console `F12`)
+- **Signification** : `document.querySelector("#compteurs")` ne trouve aucun élément correspondant dans le DOM et renvoie `null`, si bien qu'au clic l'écriture de `.textContent` sur `null` déclenche une `TypeError`.

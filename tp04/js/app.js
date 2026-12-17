@@ -16,11 +16,13 @@ const premierBouton = listePaniers.querySelector("button");
 premierBouton.addEventListener("click", () => {
   message.textContent = "Panier réservé.";
   premierBouton.closest("li").classList.add("reserve");
+  restants -= 1;
+  compteur.textContent = `${restants} paniers restants`;
 });
 
 
 // --- A4 · Le compteur ---------------------------------------------------
-// TODO : variable restants, décrémentée à chaque réservation, affichée dans #compteur.
+let restants = listePaniers.querySelectorAll("li").length;
 
 
 // --- B · À compléter ----------------------------------------------------
