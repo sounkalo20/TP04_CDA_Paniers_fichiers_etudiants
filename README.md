@@ -60,7 +60,7 @@ Lorsqu'on remplace temporairement `#compteur` par `#compteurs` dans `tp04/js/app
 - **Test sur `tp04/`** : en saisissant `<b>test</b>` dans le champ `#libelle` puis en validant le formulaire `#form-panier`, le panier ajouté affiche littéralement le texte `<b>test</b>` (les balises ne sont pas mises en gras ni interprétées comme du HTML).
 - **Intérêt de cette règle** : `textContent` insère uniquement du texte brut et échappe automatiquement les caractères spéciaux (`<`, `>`, `&`), alors qu'`innerHTML` ferait analyser la saisie par le navigateur comme du code HTML/DOM. Utiliser `textContent` protège l'application contre les injections HTML et les failles **XSS** (Cross-Site Scripting, par exemple si un utilisateur saisissait une balise `<img onerror="...">` ou `<script>`).
 
-### Captures d'écran (à ajouter avant le rendu final)
+### Captures d'écran 
 
 1. **Console sans erreur au chargement (`tp04/index.html`)**
    - Emplacement prévu : `captures/01-console-sans-erreur.png`
