@@ -32,3 +32,17 @@ Lorsqu'on remplace temporairement `#compteur` par `#compteurs` dans `tp04/js/app
 | `libelleRestants(1)` | `"1 panier restant"` |
 | `libelleRestants(2)` | `"2 paniers restants"` |
 | `libelleRestants(-1)` | `"Complet : plus aucun panier disponible"` |
+
+### Étape C1 — Bilan de débogage (`tp04/bug_tp/`)
+
+#### Bug 1 : sélecteur `#compteurs` erroné (`tp04/bug_tp/app.js`, ligne 4)
+- **Symptôme** : Au chargement (ou lors d'un appel à `reserver`), `#message` affiche `"Panier réservé."`, mais `#compteur` reste bloqué à `"4 paniers restants"`.
+- **Message console** : `Uncaught TypeError: Cannot set properties of null (setting 'textContent')` (Chrome/Edge) / `TypeError: compteur is null` (Firefox) à `app.js:10`.
+- **Cause** : `document.querySelector("#compteurs")` ne correspond à aucun élément dans `tp04/bug_tp/index.html` (l'id réel est `compteur`, sans `s`) et retourne `null`.
+- **Correction** : Remplacer `"#compteurs"` par `"#compteur"` à la ligne 4 de `tp04/bug_tp/app.js`.
+
+#### Bug 2 : exécution immédiate `reserver()` dans `addEventListener` (`tp04/bug_tp/app.js`, ligne 14)
+- **Symptôme** (visible dès que le Bug 1 est corrigé) : Dès l'ouverture de la page, sans cliquer, le message `"Panier réservé."` apparaît et `#compteur` passe immédiatement à `"3 paniers restants"` ; ensuite, le clic sur le premier bouton « Réserver » n'a aucun effet.
+- **Message console** : Aucune erreur (la fonction `reserver()` renvoie `undefined`, que `addEventListener` ignore).
+- **Cause** : Écrire `reserver()` avec des parenthèses exécute la fonction immédiatement au chargement du script au lieu de passer sa référence comme gestionnaire de clic.
+- **Correction** : Remplacer `reserver()` par `reserver` à la ligne 14 de `tp04/bug_tp/app.js`.

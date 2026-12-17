@@ -1,7 +1,7 @@
 // bug_tp : cette page contient 2 bugs. Trouvez-les avec la console (F12), corrigez-les un par un.
 const liste = document.querySelector("#liste-paniers");
 const message = document.querySelector("#message");
-const compteur = document.querySelector("#compteurs");
+const compteur = document.querySelector("#compteur");
 let restants = liste.querySelectorAll("li").length;
 
 function reserver() {
@@ -11,4 +11,4 @@ function reserver() {
 }
 
 const premierBouton = liste.querySelector("button");
-premierBouton.addEventListener("click", reserver());
+premierBouton.addEventListener("click", reserver);
