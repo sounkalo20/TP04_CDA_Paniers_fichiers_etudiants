@@ -23,3 +23,12 @@ Lorsqu'on remplace temporairement `#compteur` par `#compteurs` dans `tp04/js/app
 - **Famille d'erreur** : `TypeError`
 - **Fichier et ligne** : `tp04/js/app.js`, ligne 20 (`compteur.textContent = ...`, à confirmer selon ton navigateur dans la console `F12`)
 - **Signification** : `document.querySelector("#compteurs")` ne trouve aucun élément correspondant dans le DOM et renvoie `null`, si bien qu'au clic l'écriture de `.textContent` sur `null` déclenche une `TypeError`.
+
+### Étape B1 — Cas limites de `libelleRestants(n)`
+
+| Appel | Résultat retourné |
+| --- | --- |
+| `libelleRestants(0)` | `"Complet : plus aucun panier disponible"` |
+| `libelleRestants(1)` | `"1 panier restant"` |
+| `libelleRestants(2)` | `"2 paniers restants"` |
+| `libelleRestants(-1)` | `"Complet : plus aucun panier disponible"` |

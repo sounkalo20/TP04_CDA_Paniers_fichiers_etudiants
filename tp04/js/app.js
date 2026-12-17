@@ -11,20 +11,52 @@ const compteur = document.querySelector("#compteur");
 const formPanier = document.querySelector("#form-panier");
 const libelle = document.querySelector("#libelle");
 
-// --- A3 · Premier événement ---------------------------------------------
-const premierBouton = listePaniers.querySelector("button");
-premierBouton.addEventListener("click", () => {
-  message.textContent = "Panier réservé.";
-  premierBouton.closest("li").classList.add("reserve");
-  restants -= 1;
-  compteur.textContent = `${restants} paniers restants`;
-});
-
-
 // --- A4 · Le compteur ---------------------------------------------------
 let restants = listePaniers.querySelectorAll("li").length;
 
 
+// --- B1 · Libellé du compteur -------------------------------------------
+function libelleRestants(n) {
+  if (n <= 0) return "Complet : plus aucun panier disponible";
+  if (n === 1) return "1 panier restant";
+  return `${n} paniers restants`;
+}
+
+compteur.textContent = libelleRestants(restants);
+
+
+// --- B2 · Délégation : réserver / annuler -------------------------------
+function reserver(li, bouton) {
+  const nom = li.querySelector(".nom").textContent;
+  li.classList.add("reserve");
+  bouton.textContent = "Annuler";
+  restants -= 1;
+  compteur.textContent = libelleRestants(restants);
+  message.textContent = `Panier réservé : ${nom}`;
+}
+
+function annuler(li, bouton) {
+  li.classList.remove("reserve");
+  bouton.textContent = "Réserver";
+  restants += 1;
+  compteur.textContent = libelleRestants(restants);
+  message.textContent = "Réservation annulée.";
+}
+
+listePaniers.addEventListener("click", (evenement) => {
+  const bouton = evenement.target.closest("button");
+  if (!bouton) return;
+  const li = bouton.closest("li");
+  if (!li) return;
+
+  if (li.classList.contains("reserve")) {
+    annuler(li, bouton);
+  } else {
+    reserver(li, bouton);
+  }
+});
+
+
 // --- B · À compléter ----------------------------------------------------
-// B1 : fonction libelleRestants(n) ; B2 : délégation + réserver / annuler ; B3 : règle des 2 réservations ;
+// B3 : règle des 2 réservations ;
 // B4 : ajouter un panier (submit, preventDefault, textContent).
