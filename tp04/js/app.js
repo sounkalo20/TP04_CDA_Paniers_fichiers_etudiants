@@ -13,6 +13,7 @@ const libelle = document.querySelector("#libelle");
 
 // --- A4 · Le compteur ---------------------------------------------------
 let restants = listePaniers.querySelectorAll("li").length;
+let mesReservations = 0;
 
 
 // --- B1 · Libellé du compteur -------------------------------------------
@@ -24,23 +25,41 @@ function libelleRestants(n) {
 
 compteur.textContent = libelleRestants(restants);
 
+function afficherMessage(texte, estErreur = false) {
+  message.classList.toggle("erreur", estErreur);
+  message.textContent = texte;
+}
+
+
+// --- B3 · Règle des 2 réservations --------------------------------------
+function peutReserver(dejaReservees) {
+  return dejaReservees < 2;
+}
+
 
 // --- B2 · Délégation : réserver / annuler -------------------------------
 function reserver(li, bouton) {
+  if (!peutReserver(mesReservations)) {
+    afficherMessage("Une famille ne peut pas réserver plus de 2 paniers.", true);
+    return;
+  }
+
   const nom = li.querySelector(".nom").textContent;
   li.classList.add("reserve");
   bouton.textContent = "Annuler";
+  mesReservations += 1;
   restants -= 1;
   compteur.textContent = libelleRestants(restants);
-  message.textContent = `Panier réservé : ${nom}`;
+  afficherMessage(`Panier réservé : ${nom}`);
 }
 
 function annuler(li, bouton) {
   li.classList.remove("reserve");
   bouton.textContent = "Réserver";
+  mesReservations -= 1;
   restants += 1;
   compteur.textContent = libelleRestants(restants);
-  message.textContent = "Réservation annulée.";
+  afficherMessage("Réservation annulée.");
 }
 
 listePaniers.addEventListener("click", (evenement) => {
@@ -57,6 +76,31 @@ listePaniers.addEventListener("click", (evenement) => {
 });
 
 
-// --- B · À compléter ----------------------------------------------------
-// B3 : règle des 2 réservations ;
-// B4 : ajouter un panier (submit, preventDefault, textContent).
+// --- B4 · Ajouter un panier ---------------------------------------------
+formPanier.addEventListener("submit", (evenement) => {
+  evenement.preventDefault();
+  const texte = libelle.value.trim();
+
+  if (!texte) {
+    afficherMessage("Veuillez saisir le libellé du panier.", true);
+    libelle.focus();
+    return;
+  }
+
+  const li = document.createElement("li");
+  const spanNom = document.createElement("span");
+  spanNom.className = "nom";
+  spanNom.textContent = texte;
+
+  const bouton = document.createElement("button");
+  bouton.type = "button";
+  bouton.textContent = "Réserver";
+
+  li.append(spanNom, " ", bouton);
+  listePaniers.append(li);
+
+  restants += 1;
+  compteur.textContent = libelleRestants(restants);
+  afficherMessage(`Panier ajouté : ${texte}`);
+  libelle.value = "";
+});
